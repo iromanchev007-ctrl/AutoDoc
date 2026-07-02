@@ -45,6 +45,34 @@ const CAR_DATA = {
   "Volvo": ["S60", "S90", "XC40", "XC60", "XC90"]
 };
 
+/* ---------- Фирменная эмблема ----------
+   Положите файл assets/logo.png (или logo.jpg / logo.jpeg / logo.webp) —
+   он автоматически заменит текстовый логотип в шапке и подвале. */
+
+(function initLogo() {
+  const candidates = ["assets/logo.png", "assets/logo.jpg", "assets/logo.jpeg", "assets/logo.webp"];
+  let i = 0;
+  const probe = new Image();
+
+  probe.onload = () => {
+    document.querySelectorAll(".logo").forEach((logo) => {
+      const img = logo.querySelector(".logo-img");
+      if (!img) return;
+      img.src = probe.src;
+      img.hidden = false;
+      logo.classList.add("has-img");
+    });
+  };
+
+  probe.onerror = () => {
+    i += 1;
+    if (i < candidates.length) probe.src = candidates[i];
+    /* Ни один файл не найден — остаётся текстовый логотип AUTODOC */
+  };
+
+  probe.src = candidates[i];
+})();
+
 /* ---------- Шапка: фон при прокрутке ---------- */
 
 const header = document.querySelector(".header");

@@ -48,6 +48,8 @@ body {
 
 img, svg, iframe { display: block; }
 
+[hidden] { display: none !important; }
+
 a { color: inherit; text-decoration: none; }
 
 h1, h2, h3, h4 {
@@ -174,6 +176,20 @@ li { list-style: none; }
 }
 
 .logo { display: inline-flex; align-items: center; gap: 11px; }
+
+/* Фирменная эмблема из assets/logo.png|jpg (подставляется скриптом) */
+.logo-img {
+  height: 50px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.logo.has-img .logo-mark,
+.logo.has-img .logo-text { display: none; }
+
+.footer .logo-img { height: 58px; }
 
 .logo-mark { width: 40px; height: 28px; flex: none; }
 
@@ -428,19 +444,19 @@ li { list-style: none; }
   fill: #8b8f96;
 }
 
-.gauge-nums text { font-size: 21px; font-weight: 600; }
+.gauge-nums text { font-size: 19px; font-weight: 600; }
 .gauge-nums .red { fill: var(--red-2); }
 
-.gauge-rpm { font-size: 11.5px; letter-spacing: 2.5px; fill: #4c505a; text-transform: uppercase; }
+.gauge-rpm { font-size: 10px; letter-spacing: 2px; fill: #4c505a; text-transform: uppercase; }
 
 .gauge-big {
-  font-size: 48px;
+  font-size: 33px;
   font-weight: 700;
   fill: var(--red-2);
   letter-spacing: 1px;
 }
 
-.gauge-cap { font-size: 12.5px; letter-spacing: 3.5px; fill: #757a83; text-transform: uppercase; }
+.gauge-cap { font-size: 10.5px; letter-spacing: 3px; fill: #757a83; text-transform: uppercase; }
 
 .gauge-needle {
   transform-box: view-box;
@@ -500,46 +516,19 @@ li { list-style: none; }
 
 /* ---------- О компании ---------- */
 
-.about-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-bottom: 48px;
-}
-
-.stat {
-  padding: 26px 28px;
-  background: linear-gradient(180deg, var(--card), var(--card-2));
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  transition: transform 0.3s ease, border-color 0.3s ease;
-}
-
-.stat:hover { transform: translateY(-4px); border-color: rgba(224, 30, 45, 0.45); }
-
-.stat b {
-  display: block;
-  font-family: var(--font-head);
-  font-size: 2.1rem;
-  font-weight: 700;
-  color: var(--red-2);
-  line-height: 1.1;
-}
-
-.stat span { font-size: 0.9rem; color: var(--muted); }
-
 .about-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
+  grid-template-columns: 1.1fr 0.9fr;
   gap: 48px;
   align-items: start;
 }
 
 .about-copy p { margin-bottom: 18px; color: var(--muted); }
+.about-copy p:last-child { margin-bottom: 0; }
 .about-copy strong { color: var(--txt); font-weight: 600; }
 
 .about-why {
-  margin: 30px 0 18px;
+  margin: 0 0 18px;
   font-size: 1.3rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -572,32 +561,25 @@ li { list-style: none; }
   padding: 30px;
 }
 
-.facts-card h3 {
-  margin-bottom: 18px;
-  font-size: 1.3rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.facts div {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 13px 0;
-  border-top: 1px solid var(--line);
-}
-
-.facts div:first-child { border-top: 0; padding-top: 0; }
-
-.facts dt { font-size: 0.82rem; color: var(--faint); }
-.facts dd { font-weight: 500; }
-
 /* ---------- Услуги ---------- */
+/* 5 карточек: на широких экранах 2 сверху + 3 снизу, без пустых мест */
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  grid-template-columns: 1fr;
   gap: 20px;
+}
+
+@media (min-width: 700px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .service-card:last-child { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1100px) {
+  .services-grid { grid-template-columns: repeat(6, 1fr); }
+  .service-card { grid-column: span 2; }
+  .service-card:nth-child(-n + 2) { grid-column: span 3; }
+  .service-card:last-child { grid-column: span 2; }
 }
 
 .service-card {
@@ -672,44 +654,6 @@ li { list-style: none; }
 }
 
 .dash-list strong { color: var(--txt); font-weight: 600; }
-
-/* Карточка-CTA с марками */
-
-.brands-card {
-  border-color: rgba(224, 30, 45, 0.4);
-  background:
-    radial-gradient(120% 90% at 0% 0%, rgba(224, 30, 45, 0.15), transparent 60%),
-    linear-gradient(180deg, var(--card), var(--card-2));
-}
-
-.brands-card .btn { margin-top: 24px; width: 100%; }
-
-.brand-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: auto;
-}
-
-.brand-badges li {
-  padding: 6px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  font-family: var(--font-head);
-  font-size: 0.84rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-}
-
-.brand-badges li:hover {
-  color: #fff;
-  border-color: var(--red-2);
-  transform: translateY(-2px);
-}
 
 /* ---------- Заявка ---------- */
 
@@ -1072,8 +1016,7 @@ li { list-style: none; }
 
   .btn { white-space: normal; }
 
-  .about-stats { grid-template-columns: 1fr; gap: 12px; }
-  .stat { padding: 20px 22px; }
+  .logo-img { height: 44px; max-width: 180px; }
 
   .hero-actions .btn { width: 100%; }
 
