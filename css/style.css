@@ -397,8 +397,20 @@ li { list-style: none; }
   letter-spacing: 0.015em;
 }
 
+.hero-slogan {
+  margin-top: 20px;
+  font-family: var(--font-head);
+  font-size: clamp(1.02rem, 2vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.hero-slogan .red { color: var(--red-2); }
+
 .hero-sub {
-  margin-top: 22px;
+  margin-top: 18px;
   max-width: 560px;
   font-size: 1.06rem;
   color: var(--muted);
@@ -562,7 +574,7 @@ li { list-style: none; }
 }
 
 /* ---------- Услуги ---------- */
-/* 5 карточек: на широких экранах 2 сверху + 3 снизу, без пустых мест */
+/* Широкая карточка чип-тюнинга сверху, две карточки под ней */
 
 .services-grid {
   display: grid;
@@ -572,14 +584,80 @@ li { list-style: none; }
 
 @media (min-width: 700px) {
   .services-grid { grid-template-columns: repeat(2, 1fr); }
-  .service-card:last-child { grid-column: 1 / -1; }
+  .service-card--wide { grid-column: 1 / -1; }
 }
 
-@media (min-width: 1100px) {
-  .services-grid { grid-template-columns: repeat(6, 1fr); }
-  .service-card { grid-column: span 2; }
-  .service-card:nth-child(-n + 2) { grid-column: span 3; }
-  .service-card:last-child { grid-column: span 2; }
+/* Список внутри широкой карточки раскладывается в несколько колонок */
+.service-card--wide .dash-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  column-gap: 28px;
+}
+
+/* «Чаще всего заказывают» */
+
+.popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.popular-label {
+  margin-right: 4px;
+  font-size: 0.86rem;
+  color: var(--faint);
+}
+
+.popular-tag {
+  padding: 6px 14px;
+  border: 1px solid rgba(224, 30, 45, 0.4);
+  border-radius: 999px;
+  background: var(--red-soft);
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red-2);
+}
+
+.service-note {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: var(--faint);
+  max-width: 720px;
+}
+
+/* Видео с отстрелами */
+
+.video-card {
+  margin-top: 22px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.video-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 26px 30px 18px;
+}
+
+.video-head h3 {
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.video-head p { font-size: 0.9rem; color: var(--faint); }
+
+.video-card video {
+  width: 100%;
+  max-height: 560px;
+  background: #000;
 }
 
 .service-card {
@@ -654,6 +732,89 @@ li { list-style: none; }
 }
 
 .dash-list strong { color: var(--txt); font-weight: 600; }
+
+/* ---------- Отзывы ---------- */
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 26px;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(224, 30, 45, 0.5);
+  box-shadow: 0 26px 50px -18px rgba(224, 30, 45, 0.3);
+}
+
+.review-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.review-avatar {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  background: #1c1c22;
+  border: 1px solid rgba(224, 30, 45, 0.45);
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.review-meta b { display: block; font-size: 0.98rem; line-height: 1.3; }
+.review-meta span { display: block; font-size: 0.8rem; color: var(--faint); }
+
+.review-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stars {
+  color: #f7a531;
+  font-size: 0.95rem;
+  letter-spacing: 3px;
+}
+
+.deal {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.deal .icon { width: 13px; height: 13px; color: var(--red-2); stroke-width: 3; }
+
+.review-service {
+  align-self: flex-start;
+  padding: 5px 11px;
+  border: 1px solid rgba(224, 30, 45, 0.35);
+  border-radius: 8px;
+  background: var(--red-soft);
+  font-size: 0.78rem;
+  color: var(--red-2);
+}
+
+.review-text { font-size: 0.93rem; color: var(--muted); }
+
+.reviews-more { margin-top: 28px; text-align: center; }
 
 /* ---------- Заявка ---------- */
 
@@ -802,6 +963,19 @@ li { list-style: none; }
 
 .form-success .btn { margin-top: 22px; }
 
+.form-fail .btn-primary { margin-top: 22px; }
+.form-fail .btn-ghost { margin-top: 10px; }
+
+/* Ловушка для спам-ботов: поле не видно людям */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* ---------- Адрес ---------- */
 
 .address-grid {
@@ -848,14 +1022,33 @@ li { list-style: none; }
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--card-2);
+  display: grid;
 }
 
-.map-wrap iframe {
+.map-wrap img {
   width: 100%;
-  height: 460px;
-  border: 0;
-  filter: saturate(0.88) contrast(1.03);
+  height: 100%;
+  min-height: 340px;
+  max-height: 480px;
+  object-fit: cover;
 }
+
+.map-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 340px;
+  padding: 40px;
+  text-align: center;
+}
+
+.map-fallback[hidden] { display: none; }
+
+.map-fallback .icon { width: 42px; height: 42px; color: var(--red-2); }
+.map-fallback b { font-size: 1.05rem; }
+.map-fallback span { font-size: 0.88rem; color: var(--faint); }
 
 /* ---------- Связь ---------- */
 
@@ -1008,6 +1201,8 @@ li { list-style: none; }
 
   .contacts-grid { grid-template-columns: 1fr; }
 
+  .reviews-grid { grid-template-columns: 1fr 1fr; }
+
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
 }
 
@@ -1026,7 +1221,10 @@ li { list-style: none; }
 
   .form-grid { grid-template-columns: 1fr; }
 
-  .map-wrap iframe { height: 360px; }
+  .reviews-grid { grid-template-columns: 1fr; }
+
+  .map-wrap img,
+  .map-fallback { min-height: 280px; }
 
   .footer-grid { grid-template-columns: 1fr; gap: 28px; padding-block: 42px 32px; }
 

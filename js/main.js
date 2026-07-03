@@ -4,13 +4,18 @@
 
 "use strict";
 
-/* ---------- Справочник марок и моделей ---------- */
+/* ---------- Справочник марок и моделей ----------
+   Основная специализация сервиса — первые в списке. */
 
 const OTHER = "__other__";
 
 const CAR_DATA = {
-  "Audi": ["A1", "A3", "A4", "A5", "A6", "A7", "A8", "Q3", "Q5", "Q7", "Q8", "TT", "RS / S-модели"],
   "BMW": ["1 серии", "2 серии", "3 серии", "4 серии", "5 серии", "6 серии", "7 серии", "X1", "X3", "X4", "X5", "X6", "X7", "M-серия"],
+  "Mercedes-Benz": ["A-класс", "C-класс", "E-класс", "S-класс", "CLA", "CLS", "G-класс", "GLA", "GLB", "GLC", "GLE", "GLS", "V-класс", "Sprinter", "AMG GT"],
+  "Audi": ["A1", "A3", "A4", "A5", "A6", "A7", "A8", "Q3", "Q5", "Q7", "Q8", "TT", "RS / S-модели"],
+  "Volkswagen": ["Amarok", "Arteon", "Caravelle", "Golf", "Jetta", "Multivan", "Passat", "Polo", "Taos", "Tiguan", "Touareg", "Transporter", "Teramont"],
+  "Skoda": ["Fabia", "Karoq", "Kodiaq", "Octavia", "Rapid", "Superb", "Yeti"],
+  "Porsche": ["718 Boxster", "718 Cayman", "911", "Cayenne", "Macan", "Panamera", "Taycan"],
   "Changan": ["Alsvin", "CS35 Plus", "CS55 Plus", "CS75 Plus", "UNI-K", "UNI-T", "UNI-V"],
   "Chery": ["Arrizo 8", "Tiggo 4", "Tiggo 4 Pro", "Tiggo 7 Pro", "Tiggo 7 Pro Max", "Tiggo 8", "Tiggo 8 Pro", "Tiggo 8 Pro Max"],
   "Chevrolet": ["Aveo", "Camaro", "Cobalt", "Cruze", "Lacetti", "Niva", "Tahoe"],
@@ -28,20 +33,16 @@ const CAR_DATA = {
   "Land Rover": ["Defender", "Discovery", "Discovery Sport", "Range Rover", "Range Rover Evoque", "Range Rover Sport", "Range Rover Velar"],
   "Lexus": ["ES", "GX", "IS", "LS", "LX", "NX", "RX"],
   "Mazda": ["3", "6", "CX-30", "CX-5", "CX-9", "MX-5"],
-  "Mercedes-Benz": ["A-класс", "C-класс", "E-класс", "S-класс", "CLA", "CLS", "G-класс", "GLA", "GLB", "GLC", "GLE", "GLS", "V-класс", "Sprinter", "AMG GT"],
   "Mitsubishi": ["ASX", "Eclipse Cross", "L200", "Lancer", "Outlander", "Pajero", "Pajero Sport"],
   "Nissan": ["Almera", "GT-R", "Juke", "Murano", "Pathfinder", "Patrol", "Qashqai", "Terrano", "X-Trail"],
   "Omoda": ["C5", "S5", "S5 GT"],
   "Opel": ["Astra", "Corsa", "Insignia", "Mokka", "Vivaro", "Zafira"],
   "Peugeot": ["308", "408", "3008", "5008", "Boxer", "Partner", "Traveller"],
-  "Porsche": ["718 Boxster", "718 Cayman", "911", "Cayenne", "Macan", "Panamera", "Taycan"],
   "Renault": ["Arkana", "Duster", "Kaptur", "Koleos", "Logan", "Megane", "Sandero"],
-  "Skoda": ["Fabia", "Karoq", "Kodiaq", "Octavia", "Rapid", "Superb", "Yeti"],
   "Subaru": ["Forester", "Impreza", "Legacy", "Outback", "WRX", "XV"],
   "Suzuki": ["Grand Vitara", "Jimny", "SX4", "Vitara"],
   "Toyota": ["Alphard", "Camry", "Corolla", "Fortuner", "Highlander", "Hilux", "Land Cruiser 200", "Land Cruiser 300", "Land Cruiser Prado", "RAV4", "Supra"],
   "УАЗ": ["Патриот", "Пикап", "Профи", "Хантер", "Буханка (СГР)"],
-  "Volkswagen": ["Amarok", "Arteon", "Caravelle", "Golf", "Jetta", "Multivan", "Passat", "Polo", "Taos", "Tiguan", "Touareg", "Transporter", "Teramont"],
   "Volvo": ["S60", "S90", "XC40", "XC60", "XC90"]
 };
 
@@ -71,6 +72,55 @@ const CAR_DATA = {
   };
 
   probe.src = candidates[i];
+})();
+
+/* ---------- Карта в разделе «Адрес» ----------
+   Порядок: свой скриншот карты (assets/map.jpg / map.png) →
+   статичная карта Яндекса → карточка с адресом. */
+
+(function initMap() {
+  const img = document.getElementById("mapImg");
+  const fallback = document.getElementById("mapFallback");
+  if (!img || !fallback) return;
+
+  const sources = [
+    "assets/map.jpg",
+    "assets/map.png",
+    "https://static-maps.yandex.ru/1.x/?ll=37.508382,55.723937&z=16&size=650,450&l=map&pt=37.508382,55.723937,pm2rdl"
+  ];
+  let i = 0;
+  const probe = new Image();
+
+  probe.onload = () => {
+    img.src = probe.src;
+    img.hidden = false;
+    fallback.hidden = true;
+  };
+
+  probe.onerror = () => {
+    i += 1;
+    if (i < sources.length) probe.src = sources[i];
+    /* Ничего не загрузилось — остаётся карточка с адресом */
+  };
+
+  probe.src = sources[i];
+})();
+
+/* ---------- Видео с отстрелами ----------
+   Положите ролик в assets/pops.mp4 — блок появится автоматически. */
+
+(function initVideo() {
+  const card = document.getElementById("videoCard");
+  const video = document.getElementById("popsVideo");
+  if (!card || !video) return;
+
+  fetch("assets/pops.mp4", { method: "HEAD" })
+    .then((r) => {
+      if (!r.ok) return;
+      video.src = "assets/pops.mp4";
+      card.hidden = false;
+    })
+    .catch(() => {});
 })();
 
 /* ---------- Шапка: фон при прокрутке ---------- */
@@ -145,7 +195,10 @@ if ("IntersectionObserver" in window && sections.length) {
 
 const form = document.getElementById("bookingForm");
 const success = document.getElementById("formSuccess");
+const fail = document.getElementById("formFail");
 const resetBtn = document.getElementById("formReset");
+const retryBtn = document.getElementById("formRetry");
+const submitBtn = form.querySelector(".form-submit");
 
 const brandSelect = document.getElementById("brand");
 const modelSelect = document.getElementById("model");
@@ -160,6 +213,14 @@ function fillSelect(select, placeholder, items, otherLabel) {
   select.add(ph);
   items.forEach((item) => select.add(new Option(item, item)));
   select.add(new Option(otherLabel, OTHER));
+}
+
+function fillOnlyPlaceholder(select, placeholder) {
+  select.innerHTML = "";
+  const ph = new Option(placeholder, "");
+  ph.disabled = true;
+  ph.selected = true;
+  select.add(ph);
 }
 
 /* Марки */
@@ -194,34 +255,77 @@ modelSelect.addEventListener("change", () => {
   showField(modelCustom, modelSelect.value === OTHER, false);
 });
 
-/* Отправка — заглушка без реального бэкенда */
-form.addEventListener("submit", (e) => {
+/* Сбор данных формы для отправки */
+function collectLead() {
+  const isOtherBrand = brandSelect.value === OTHER;
+  const isOtherModel = isOtherBrand || modelSelect.value === OTHER;
+  return {
+    name: form.name.value,
+    phone: form.phone.value,
+    email: form.email.value,
+    brand: isOtherBrand ? brandCustom.value : brandSelect.value,
+    model: isOtherModel ? modelCustom.value : (modelSelect.value || ""),
+    comment: form.comment.value,
+    website: form.website.value /* ловушка для ботов, люди её не видят */
+  };
+}
+
+/* Отправка: POST /api/lead → сообщение мастеру в Telegram
+   (см. настройку в api/lead.js и README) */
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Отправляем…";
+
+  let sent = false;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    const response = await fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(collectLead()),
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    sent = response.ok;
+  } catch {
+    sent = false;
+  }
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = "Отправить заявку";
+
   form.hidden = true;
-  success.hidden = false;
-  success.scrollIntoView({ behavior: "smooth", block: "center" });
+  const shown = sent ? success : fail;
+  shown.hidden = false;
+  shown.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 
-/* Вернуть форму для новой заявки */
-resetBtn.addEventListener("click", () => {
-  form.reset();
+function resetFormState() {
   fillSelect(brandSelect, "Выберите марку", Object.keys(CAR_DATA), "Другая марка (ввести вручную)");
   modelSelect.hidden = false;
   modelSelect.disabled = true;
   fillOnlyPlaceholder(modelSelect, "Сначала выберите марку");
   showField(brandCustom, false, false);
   showField(modelCustom, false, false);
+}
+
+/* «Спасибо» → новая пустая форма */
+resetBtn.addEventListener("click", () => {
+  form.reset();
+  resetFormState();
   success.hidden = true;
   form.hidden = false;
 });
 
-function fillOnlyPlaceholder(select, placeholder) {
-  select.innerHTML = "";
-  const ph = new Option(placeholder, "");
-  ph.disabled = true;
-  ph.selected = true;
-  select.add(ph);
-}
+/* Ошибка отправки → вернуться к форме, данные сохранены */
+retryBtn.addEventListener("click", () => {
+  fail.hidden = true;
+  form.hidden = false;
+  form.scrollIntoView({ behavior: "smooth", block: "center" });
+});
 
 /* ---------- Год в подвале ---------- */
 
