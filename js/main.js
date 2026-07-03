@@ -46,32 +46,52 @@ const CAR_DATA = {
   "Volvo": ["S60", "S90", "XC40", "XC60", "XC90"]
 };
 
-/* ---------- Фирменная эмблема ----------
+/* ---------- Фирменная эмблема и иконка вкладки ----------
    Положите файл assets/logo.png (или logo.jpg / logo.jpeg / logo.webp) —
-   он автоматически заменит текстовый логотип в шапке и подвале. */
+   он автоматически заменит текстовый логотип в шапке, подвале
+   и иконку вкладки браузера. Для иконки вкладки лучше положить
+   отдельную квадратную картинку assets/favicon.png — она в приоритете. */
 
-(function initLogo() {
-  const candidates = ["assets/logo.png", "assets/logo.jpg", "assets/logo.jpeg", "assets/logo.webp"];
+function probeChain(candidates, onFound, onFail) {
   let i = 0;
   const probe = new Image();
-
-  probe.onload = () => {
-    document.querySelectorAll(".logo").forEach((logo) => {
-      const img = logo.querySelector(".logo-img");
-      if (!img) return;
-      img.src = probe.src;
-      img.hidden = false;
-      logo.classList.add("has-img");
-    });
-  };
-
+  probe.onload = () => onFound(probe.src);
   probe.onerror = () => {
     i += 1;
     if (i < candidates.length) probe.src = candidates[i];
-    /* Ни один файл не найден — остаётся текстовый логотип AUTODOC */
+    else if (onFail) onFail();
   };
-
   probe.src = candidates[i];
+}
+
+function setFavicon(src) {
+  const link = document.querySelector('link[rel="icon"]');
+  if (!link) return;
+  link.removeAttribute("type");
+  link.href = src;
+}
+
+(function initBranding() {
+  const faviconFiles = ["assets/favicon.png", "assets/favicon.jpg"];
+
+  probeChain(
+    ["assets/logo.png", "assets/logo.jpg", "assets/logo.jpeg", "assets/logo.webp"],
+    (logoSrc) => {
+      document.querySelectorAll(".logo").forEach((logo) => {
+        const img = logo.querySelector(".logo-img");
+        if (!img) return;
+        img.src = logoSrc;
+        img.hidden = false;
+        logo.classList.add("has-img");
+      });
+      /* Иконка вкладки: отдельный favicon-файл, иначе — эмблема */
+      probeChain(faviconFiles, setFavicon, () => setFavicon(logoSrc));
+    },
+    () => {
+      /* Эмблемы нет — текстовый логотип; иконку всё равно ищем */
+      probeChain(faviconFiles, setFavicon);
+    }
+  );
 })();
 
 /* ---------- Карта в разделе «Адрес» ----------

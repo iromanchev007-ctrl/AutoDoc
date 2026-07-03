@@ -308,23 +308,12 @@ li { list-style: none; }
 .section-alt { background: var(--bg-2); }
 
 .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   margin-bottom: 14px;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--red-2);
-}
-
-.eyebrow::before {
-  content: "";
-  width: 26px;
-  height: 2px;
-  background: var(--red);
-  flex: none;
 }
 
 .section-head { max-width: 720px; margin-bottom: 48px; }
@@ -592,35 +581,6 @@ li { list-style: none; }
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   column-gap: 28px;
-}
-
-/* «Чаще всего заказывают» */
-
-.popular {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.popular-label {
-  margin-right: 4px;
-  font-size: 0.86rem;
-  color: var(--faint);
-}
-
-.popular-tag {
-  padding: 6px 14px;
-  border: 1px solid rgba(224, 30, 45, 0.4);
-  border-radius: 999px;
-  background: var(--red-soft);
-  font-family: var(--font-head);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--red-2);
 }
 
 .service-note {
@@ -1143,6 +1103,16 @@ li { list-style: none; }
   font-size: 0.82rem;
   color: var(--faint);
 }
+
+.footer-slogan {
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.footer-slogan b { font-weight: 600; color: var(--red-2); }
 
 /* ---------- Адаптивность ---------- */
 
