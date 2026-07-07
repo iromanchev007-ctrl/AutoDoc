@@ -16,6 +16,17 @@
 const clean = (value, max = 300) =>
   String(value ?? "").replace(/\s+/g, " ").trim().slice(0, max);
 
+/* Приводим телефон к виду +79250062525 — такие номера Telegram
+   делает кликабельными (нажал — и сразу звонок). */
+const formatPhone = (raw) => {
+  const original = clean(raw, 30);
+  let digits = original.replace(/\D/g, "");
+  if (digits.length === 11 && digits.startsWith("8")) digits = "7" + digits.slice(1);
+  if (digits.length === 10 && digits.startsWith("9")) digits = "7" + digits;
+  if (digits.length >= 11) return "+" + digits;
+  return original; /* слишком короткий/странный номер — оставляем как ввели */
+};
+
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
 
@@ -40,7 +51,7 @@ module.exports = async (req, res) => {
   }
 
   const name = clean(body.name);
-  const phone = clean(body.phone, 30);
+  const phone = formatPhone(body.phone);
   const email = clean(body.email, 100);
   const car = [clean(body.brand, 60), clean(body.model, 60)].filter(Boolean).join(" ");
   const comment = clean(body.comment, 1000);
@@ -78,3 +89,5 @@ module.exports = async (req, res) => {
     res.status(502).json({ ok: false, error: "network_error" });
   }
 };
+
+module.exports.formatPhone = formatPhone;

@@ -127,20 +127,34 @@ function setFavicon(src) {
 })();
 
 /* ---------- Видео с отстрелами ----------
-   Положите ролик в assets/pops.mp4 — блок появится автоматически. */
+   Положите ролики в assets/pops1.mp4 и assets/pops2.mp4 —
+   блок появится автоматически (работает и с одним файлом;
+   старое имя pops.mp4 тоже подойдёт для первого слота). */
 
 (function initVideo() {
   const card = document.getElementById("videoCard");
-  const video = document.getElementById("popsVideo");
-  if (!card || !video) return;
+  if (!card) return;
 
-  fetch("assets/pops.mp4", { method: "HEAD" })
-    .then((r) => {
-      if (!r.ok) return;
-      video.src = "assets/pops.mp4";
-      card.hidden = false;
-    })
-    .catch(() => {});
+  const slots = [
+    { video: document.getElementById("popsVideo1"), files: ["assets/pops1.mp4", "assets/pops.mp4"] },
+    { video: document.getElementById("popsVideo2"), files: ["assets/pops2.mp4"] }
+  ];
+
+  slots.forEach(({ video, files }) => {
+    if (!video) return;
+    (function tryNext(i) {
+      if (i >= files.length) return;
+      fetch(files[i], { method: "HEAD" })
+        .then((r) => {
+          if (!r.ok) throw new Error();
+          video.src = files[i];
+          const item = video.closest(".video-item");
+          if (item) item.hidden = false;
+          card.hidden = false;
+        })
+        .catch(() => tryNext(i + 1));
+    })(0);
+  });
 })();
 
 /* ---------- Шапка: фон при прокрутке ---------- */
