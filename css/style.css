@@ -576,20 +576,6 @@ li { list-style: none; }
   .service-card--wide { grid-column: 1 / -1; }
 }
 
-/* Список внутри широкой карточки раскладывается в несколько колонок */
-.service-card--wide .dash-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  column-gap: 28px;
-}
-
-.service-note {
-  margin-top: 20px;
-  font-size: 0.9rem;
-  color: var(--faint);
-  max-width: 720px;
-}
-
 /* Видео с отстрелами */
 
 .video-card {
@@ -674,24 +660,74 @@ li { list-style: none; }
 .card-lead { margin: 12px 0 16px; font-size: 0.94rem; color: var(--muted); }
 .card-lead strong { color: var(--txt); }
 
-.dash-list li {
+/* Шапка карточки услуги: иконка слева, заголовок и описание справа */
+
+.service-head { display: flex; align-items: flex-start; gap: 18px; }
+
+.service-head .card-icon { margin-bottom: 0; }
+
+.service-head .card-lead { margin: 10px 0 0; }
+
+/* Группы внутри широкой карточки чип-тюнинга */
+
+.service-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 26px 30px;
+  margin-top: 26px;
+}
+
+.service-group h4 {
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red-2);
+}
+
+/* Списки услуг с галочками */
+
+.tick-list li {
   position: relative;
-  padding: 4px 0 4px 24px;
+  padding: 4px 0 4px 27px;
   font-size: 0.92rem;
   color: var(--muted);
 }
 
-.dash-list li::before {
+.tick-list li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.95em;
-  width: 13px;
-  height: 2px;
-  background: var(--red);
+  top: 0.6em;
+  width: 15px;
+  height: 15px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff3347' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.dash-list strong { color: var(--txt); font-weight: 600; }
+.service-card > .tick-list { margin: 18px 0 26px; }
+
+/* Кнопки в карточках */
+
+.card-btn { margin-top: auto; width: 100%; }
+
+.service-cta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.service-cta span {
+  max-width: 460px;
+  font-size: 0.85rem;
+  color: var(--faint);
+}
 
 /* ---------- Отзывы ---------- */
 

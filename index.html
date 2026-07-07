@@ -122,7 +122,7 @@
         </div>
         <ul class="hero-chips reveal" style="--d:.28s">
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>5 лет опыта</li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>15 000+ прошитых авто</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Более 15000 машин</li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Ежедневно 10:00–22:00</li>
         </ul>
       </div>
@@ -219,7 +219,7 @@
         <div class="about-why-col reveal" style="--d:.1s">
           <h3 class="about-why">Почему выбирают нас</h3>
           <ul class="check-list">
-            <li>Оплата за результат: не понравилось — вернём деньги и зальём сток</li>
+            <li>Оплата за результат</li>
             <li>Гарантия на все работы</li>
             <li>Только лицензионное оборудование: Autotuner, PCMflash, Kess</li>
             <li>Сохраняем дилерскую гарантию (CVN)</li>
@@ -240,40 +240,69 @@
 
       <div class="services-grid">
         <article class="card service-card service-card--wide reveal">
-          <div class="card-icon">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="6" y="6" width="12" height="12" rx="2"/>
-              <path d="M9 1.5v3M15 1.5v3M9 19.5v3M15 19.5v3M1.5 9h3M1.5 15h3M19.5 9h3M19.5 15h3"/>
-              <path d="M12.8 8.5 10 12.2h4l-2.8 3.7"/>
-            </svg>
+          <div class="service-head">
+            <div class="card-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="6" y="6" width="12" height="12" rx="2"/>
+                <path d="M9 1.5v3M15 1.5v3M9 19.5v3M15 19.5v3M1.5 9h3M1.5 15h3M19.5 9h3M19.5 15h3"/>
+                <path d="M12.8 8.5 10 12.2h4l-2.8 3.7"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Чип-тюнинг двигателя и АКПП</h3>
+              <p class="card-lead"><strong>Stage 1</strong> — безопасный прирост в заводских допусках. <strong>Stage 2</strong> — максимальный результат при установленном даунпайпе или интеркулере. Прирост мощности и момента до 30%, мгновенный отклик на педаль газа, корректная работа под АИ-95 / 98 / 100.</p>
+            </div>
           </div>
-          <h3>Чип-тюнинг двигателя и АКПП</h3>
-          <p class="card-lead"><strong>Stage 1</strong> — безопасный прирост в заводских допусках. <strong>Stage 2</strong> — максимальный результат при установленном даунпайпе или интеркулере. Прирост мощности и момента до 30%, мгновенный отклик на педаль газа, корректная работа под АИ-95 / 98 / 100.</p>
-          <ul class="dash-list">
-            <li>Euro 2</li>
-            <li>Stage 1 на двигатель</li>
-            <li>Stage 2 на двигатель</li>
-            <li>DPF off — сажевый фильтр</li>
-            <li>EGR off</li>
-            <li>SCR off — AdBlue (мочевина)</li>
-            <li>Euro 0</li>
-            <li>Stage 1 на АКПП</li>
-            <li>Stage 2 на АКПП</li>
-            <li>Speed limit off — снятие лимита скорости</li>
-            <li>Pop Corn — отстрелы</li>
-            <li>Immo off</li>
-          </ul>
+
+          <div class="service-groups">
+            <div class="service-group">
+              <h4>Экология и Check Engine</h4>
+              <ul class="tick-list">
+                <li>Euro 2</li>
+                <li>Euro 0</li>
+                <li>DPF off — сажевый фильтр</li>
+                <li>EGR off</li>
+                <li>SCR off — AdBlue (мочевина)</li>
+              </ul>
+            </div>
+            <div class="service-group">
+              <h4>Мощность</h4>
+              <ul class="tick-list">
+                <li>Stage 1 на двигатель</li>
+                <li>Stage 2 на двигатель</li>
+                <li>Stage 1 на АКПП</li>
+                <li>Stage 2 на АКПП</li>
+              </ul>
+            </div>
+            <div class="service-group">
+              <h4>Доп. функции</h4>
+              <ul class="tick-list">
+                <li>Speed limit off — снятие лимита скорости</li>
+                <li>Pop Corn — отстрелы</li>
+                <li>Immo off</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="service-cta">
+            <a class="btn btn-primary" href="#request">Записаться</a>
+            <span>Стоимость рассчитаем индивидуально под ваше авто — после короткой консультации</span>
+          </div>
         </article>
 
         <article class="card service-card reveal" style="--d:.07s">
-          <div class="card-icon">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-            </svg>
+          <div class="service-head">
+            <div class="card-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Ремонт и тюнинг выхлопной системы</h3>
+              <p class="card-lead">Профессиональная сварка аргоном. Делаем выхлоп, который звучит дорого и служит долго:</p>
+            </div>
           </div>
-          <h3>Ремонт и тюнинг выхлопной системы</h3>
-          <p class="card-lead">Профессиональная <strong>сварка аргоном</strong>. Делаем выхлоп, который звучит дорого и служит долго:</p>
-          <ul class="dash-list">
+          <ul class="tick-list">
             <li>Удаление, замена и скупка катализатора</li>
             <li>Удаление сажевого фильтра</li>
             <li>Замена гофры — все размеры в наличии</li>
@@ -284,28 +313,35 @@
             <li>Отстрелы</li>
             <li>Ремонт и тюнинг всей выхлопной трассы</li>
           </ul>
+          <a class="btn btn-ghost card-btn" href="#request">Записаться</a>
         </article>
 
         <article class="card service-card reveal" style="--d:.14s">
-          <div class="card-icon">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="2" y="7" width="16" height="10" rx="2"/>
-              <path d="M20.5 10.5v3"/>
-              <path d="M11.3 8.8 8.8 12.2h4l-2.5 3.4"/>
-            </svg>
+          <div class="service-head">
+            <div class="card-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="7" width="16" height="10" rx="2"/>
+                <path d="M20.5 10.5v3"/>
+                <path d="M11.3 8.8 8.8 12.2h4l-2.5 3.4"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Прикурить авто <span class="thin">· Москва и МО</span></h3>
+              <p class="card-lead">Разрядился АКБ? Не беда — <strong>быстро приеду</strong> с профессиональным бустером и <strong>заведу</strong> авто.</p>
+            </div>
           </div>
-          <h3>Прикурить авто <span class="thin">· Москва и МО</span></h3>
-          <p class="card-lead">Разрядился АКБ? Не беда — <strong>быстро приеду с профессиональным бустером</strong> и заведу авто.</p>
-          <ul class="dash-list">
+          <ul class="tick-list">
             <li>Выезд в любую точку Москвы и области</li>
             <li>Профессиональный пусковой бустер</li>
             <li>Вскрытие авто без повреждений</li>
             <li>Диагностика и чтение ошибок на месте</li>
           </ul>
+          <a class="btn btn-ghost card-btn" href="tel:+79250062525">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Позвонить
+          </a>
         </article>
       </div>
-
-      <p class="service-note reveal">Стоимость каждой работы рассчитывается индивидуально под ваше авто — оставьте заявку или позвоните, и мы назовём точную цену после короткой консультации.</p>
 
       <div class="card video-card reveal" id="videoCard" hidden>
         <div class="video-head">
