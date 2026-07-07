@@ -135,9 +135,10 @@ function setFavicon(src) {
   const card = document.getElementById("videoCard");
   if (!card) return;
 
+  /* Проверяем и .mp4, и .MP4 — телефоны часто сохраняют расширение заглавными */
   const slots = [
-    { video: document.getElementById("popsVideo1"), files: ["assets/pops1.mp4", "assets/pops.mp4"] },
-    { video: document.getElementById("popsVideo2"), files: ["assets/pops2.mp4"] }
+    { video: document.getElementById("popsVideo1"), files: ["assets/pops1.mp4", "assets/pops1.MP4", "assets/pops.mp4"] },
+    { video: document.getElementById("popsVideo2"), files: ["assets/pops2.mp4", "assets/pops2.MP4"] }
   ];
 
   slots.forEach(({ video, files }) => {
