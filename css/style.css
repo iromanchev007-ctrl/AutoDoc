@@ -359,6 +359,15 @@ li { list-style: none; }
      положите файл assets/hero.jpg и раскомментируйте блок в конце этого файла */
 }
 
+/* Реальное фото в главном экране: положите файл assets/hero.jpg —
+   скрипт найдёт его сам и подложит под затемнение */
+.hero.has-photo {
+  background:
+    linear-gradient(100deg, rgba(7, 7, 8, 0.9) 10%, rgba(7, 7, 8, 0.62) 55%, rgba(7, 7, 8, 0.42) 100%),
+    linear-gradient(180deg, rgba(7, 7, 8, 0.3), rgba(7, 7, 8, 0.88)),
+    var(--hero-photo) center / cover no-repeat var(--bg-0);
+}
+
 .hero::after {
   content: "";
   position: absolute;
@@ -1288,15 +1297,3 @@ li { list-style: none; }
   .in .gauge-needle { transform: rotate(108deg); }
 }
 
-/* ---------- Слот под реальное фото в главном экране ----------
-   1) Положите фотографию (реальное авто / ваш бокс) в assets/hero.jpg
-   2) Раскомментируйте блок ниже — фото ляжет под затемнение,
-      дизайн и читаемость текста сохранятся.
-
-.hero {
-  background:
-    linear-gradient(rgba(7, 7, 8, 0.72), rgba(7, 7, 8, 0.9)),
-    url("../assets/hero.jpg") center / cover no-repeat,
-    var(--bg-0);
-}
---------------------------------------------------------------- */

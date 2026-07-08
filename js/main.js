@@ -94,6 +94,23 @@ function setFavicon(src) {
   );
 })();
 
+/* ---------- Фоновое фото главного экрана ----------
+   Положите файл assets/hero.jpg (подойдут также .JPG / .jpeg / .png / .webp) —
+   фото встанет фоном первого экрана под затемнение. */
+
+(function initHeroPhoto() {
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+
+  probeChain(
+    ["assets/hero.jpg", "assets/hero.JPG", "assets/hero.jpeg", "assets/hero.png", "assets/hero.webp"],
+    (src) => {
+      hero.style.setProperty("--hero-photo", 'url("' + src + '")');
+      hero.classList.add("has-photo");
+    }
+  );
+})();
+
 /* ---------- Карта в разделе «Адрес» ----------
    Порядок: свой скриншот карты (assets/map.jpg / map.png) →
    статичная карта Яндекса → карточка с адресом. */
