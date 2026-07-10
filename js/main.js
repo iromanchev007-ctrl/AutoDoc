@@ -4,6 +4,13 @@
 
 "use strict";
 
+/* Номер счётчика Яндекс Метрики (цели: lead, phone_click) */
+const YM_ID = 110562603;
+
+function reachGoal(goal) {
+  if (typeof ym === "function") ym(YM_ID, "reachGoal", goal);
+}
+
 /* ---------- Справочник марок и моделей ----------
    Основная специализация сервиса — первые в списке. */
 
@@ -353,7 +360,15 @@ form.addEventListener("submit", async (e) => {
   const shown = sent ? success : fail;
   shown.hidden = false;
   shown.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  /* Цель Метрики: успешно отправленная заявка */
+  if (sent) reachGoal("lead");
 });
+
+/* Цель Метрики: клик по номеру телефона */
+document.querySelectorAll('a[href^="tel:"]').forEach((link) =>
+  link.addEventListener("click", () => reachGoal("phone_click"))
+);
 
 function resetFormState() {
   fillSelect(brandSelect, "Выберите марку", Object.keys(CAR_DATA), "Другая марка (ввести вручную)");
